@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ur">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Islamic Creator Suite — قرآن پاک & نماز اوقات</title>
+  <meta name="description"
+    content="مکمل قرآن پاک 30 پارے، نماز اوقات پاکستان، رمضان 2026 کیلنڈر، دعا جنریٹر، اسلامی پوسٹر" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+     ISLAMIC BACKGROUND ANIMATIONS
+═══════════════════════════════════════════ -->
+  <div class="islamic-bg">
+    <canvas id="bgCanvas"></canvas>
+    <div class="star-field" id="starField"></div>
+    <div class="moon-glow"></div>
+    <div class="geometric-overlay"></div>
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+    <div class="orb-3"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- SIDEBAR OVERLAY (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-crescent">🌙</div>
+        <div class="logo-title">Islamic Creator Suite</div>
+        <div class="logo-sub">AI-Powered Tools</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">🕌 Navigation</div>
+
+        <div class="nav-item active" data-panel="welcome" onclick="showPanel('welcome',this)">
+          <span class="nav-icon">🏠</span> Home
+        </div>
+        <div class="nav-item" data-panel="quran-pak" onclick="showPanel('quran-pak',this)">
+          <span class="nav-icon">📖</span> قرآن پاک
+          <span class="nav-badge">مکمل</span>
+        </div>
+        <div class="nav-item" data-panel="prayer-times" onclick="showPanel('prayer-times',this)">
+          <span class="nav-icon">🕌</span> نماز اوقات
+          <span class="nav-badge" style="background:var(--teal)">PKT</span>
+        </div>
+        <div class="nav-item" data-panel="ramadan-2026" onclick="showPanel('ramadan-2026',this)">
+          <span class="nav-icon">🌙</span> رمضان 2026
+          <span class="nav-badge" style="background:#e74c3c">HOT</span>
+        </div>
+        <div class="nav-item" data-panel="quran" onclick="showPanel('quran',this)">
+          <span class="nav-icon">🎬</span> Quran Video
+          <span class="nav-badge">NEW</span>
+        </div>
+        <div class="nav-item" data-panel="caption" onclick="showPanel('caption',this)">
+          <span class="nav-icon">✍️</span> Caption + Hashtags
+        </div>
+        <div class="nav-item" data-panel="dua" onclick="showPanel('dua',this)">
+          <span class="nav-icon">🤲</span> Dua Generator
+        </div>
+        <div class="nav-item" data-panel="poster" onclick="showPanel('poster',this)">
+          <span class="nav-icon">🖼️</span> Islamic Poster
+        </div>
+        <div class="nav-item" data-panel="ramadan" onclick="showPanel('ramadan',this)">
+          <span class="nav-icon">📅</span> Ramadan Content
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div class="topbar-title" id="topbarTitle">🕌 Islamic Creator Suite</div>
+          <div class="topbar-sub" id="topbarSub">AI-powered content generation for Muslims worldwide</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-clock" id="liveClock">⏰ --:--:--</div>
+          <span class="badge-ai">✦ AI Powered</span>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- ===== WELCOME ===== -->
+        <div class="tool-panel active" id="panel-welcome">
+          <div class="tool-header">
+            <div class="hero-ara">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="hero-meaning">"In the name of Allah, the Most Gracious, the Most Merciful"</div>
+            <div class="tool-title">خوش آمدید، Islamic Creator 🌟</div>
+            <div class="tool-desc">مکمل قرآن پاک 30 پاروں کے ساتھ، نماز اوقات پاکستان، رمضان 2026 کیلنڈر، AI-powered
+              Islamic content creation studio۔</div>
+          </div>
+          <div class="welcome-grid">
+            <div class="welcome-card featured"
+              onclick="showPanel('quran-pak',document.querySelector('[data-panel=quran-pak]'))">
+              <span class="icon">📖</span>
+              <div class="wc-title">قرآن پاک — مکمل</div>
+              <div class="wc-desc">تمام 114 سورتیں، 30 پارے، آیات نمبر، zoom in/out، عربی متن</div>
+              <div class="wc-tag">30 پارے</div>
+            </div>
+            <div class="welcome-card featured-blue"
+              onclick="showPanel('prayer-times',document.querySelector('[data-panel=prayer-times]'))">
+              <span class="icon">🕌</span>
+              <div class="wc-title">نماز اوقات</div>
+              <div class="wc-desc">پاکستان کے مطابق 5 نمازیں، نفل، طلوع و غروب آفتاب</div>
+              <div class="wc-tag" style="background:var(--teal)">PKT</div>
+            </div>
+            <div class="welcome-card featured-red"
+              onclick="showPanel('ramadan-2026',document.querySelector('[data-panel=ramadan-2026]'))">
+              <span class="icon">🌙</span>
+              <div class="wc-title">رمضان 2026 کیلنڈر</div>
+              <div class="wc-desc">30 دن کی مکمل سحری و افطاری ٹائم ٹیبل — پاکستان</div>
+              <div class="wc-tag" style="background:#e74c3c">HOT</div>
+            </div>
+            <div class="welcome-card" onclick="showPanel('quran',document.querySelector('[data-panel=quran]'))">
+              <span class="icon">🎬</span>
+              <div class="wc-title">Quran Video Generator</div>
+              <div class="wc-desc">Create stunning ayah video overlays with Arabic text & translation</div>
+            </div>
+            <div class="welcome-card" onclick="showPanel('caption',document.querySelector('[data-panel=caption]'))">
+              <span class="icon">✍️</span>
+              <div class="wc-title">Caption + Hashtags</div>
+              <div class="wc-desc">Generate viral Islamic captions and trending hashtag sets</div>
+            </div>
+            <div class="welcome-card" onclick="showPanel('dua',document.querySelector('[data-panel=dua]'))">
+              <span class="icon">🤲</span>
+              <div class="wc-title">Dua Generator</div>
+              <div class="wc-desc">Authentic duas for every occasion in Arabic, transliteration and Urdu</div>
+            </div>
+            <div class="welcome-card" onclick="showPanel('poster',document.querySelector('[data-panel=poster]'))">
+              <span class="icon">🖼️</span>
+              <div class="wc-title">Islamic Poster Generator</div>
+              <div class="wc-desc">Beautiful shareable posters with Islamic art & calligraphy themes</div>
+            </div>
+            <div class="welcome-card" onclick="showPanel('ramadan',document.querySelector('[data-panel=ramadan]'))">
+              <span class="icon">📅</span>
+              <div class="wc-title">Ramadan Content Pack</div>
+              <div class="wc-desc">Full 30-day content calendars with posts, stories, reels & daily duas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== قرآن پاک مکمل ===== -->
+        <div class="tool-panel" id="panel-quran-pak">
+          <div class="tool-header">
+            <div class="hero-ara" style="font-size:2rem;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="tool-title">📖 قرآن پاک — مکمل (30 پارے)</div>
+            <div class="tool-desc">تمام 114 سورتیں، 30 پارے، آیات نمبر کے ساتھ — عربی متن اردو ترجمہ</div>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="quran-search-bar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="surahSearch" class="form-input" placeholder="سورۃ تلاش کریں... (نام یا نمبر)"
+                oninput="filterSurahs(this.value)" />
+            </div>
+            <div class="para-filter">
+              <select class="form-select" id="paraFilter" onchange="filterByPara(this.value)">
+                <option value="">سب پارے</option>
+                <option value="1">پارہ 1 — الم</option>
+                <option value="2">پارہ 2 — سيقول</option>
+                <option value="3">پارہ 3 — تلك الرسل</option>
+                <option value="4">پارہ 4 — لن تنالوا</option>
+                <option value="5">پارہ 5 — والمحصنت</option>
+                <option value="6">پارہ 6 — لا يحب الله</option>
+                <option value="7">پارہ 7 — وإذا سمعوا</option>
+                <option value="8">پارہ 8 — ولو أننا</option>
+                <option value="9">پارہ 9 — قال الملأ</option>
+                <option value="10">پارہ 10 — واعلموا</option>
+                <option value="11">پارہ 11 — يعتذرون</option>
+                <option value="12">پارہ 12 — وما من دآبة</option>
+                <option value="13">پارہ 13 — وما أبرئ</option>
+                <option value="14">پارہ 14 — ربما</option>
+                <option value="15">پارہ 15 — سبحن الذى</option>
+                <option value="16">پارہ 16 — قال ألم</option>
+                <option value="17">پارہ 17 — اقترب للناس</option>
+                <option value="18">پارہ 18 — قد أفلح</option>
+                <option value="19">پارہ 19 — وقال الذين</option>
+                <option value="20">پارہ 20 — أمن خلق</option>
+                <option value="21">پارہ 21 — اتل ما أوحى</option>
+                <option value="22">پارہ 22 — ومن يقنت</option>
+                <option value="23">پارہ 23 — وما لى</option>
+                <option value="24">پارہ 24 — فمن أظلم</option>
+                <option value="25">پارہ 25 — إليه يرد</option>
+                <option value="26">پارہ 26 — حم</option>
+                <option value="27">پارہ 27 — قال فما خطبكم</option>
+                <option value="28">پارہ 28 — قد سمع الله</option>
+                <option value="29">پارہ 29 — تبارك الذى</option>
+                <option value="30">پارہ 30 — عم يتساءلون</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Para Quick Tabs -->
+          <div class="para-tabs-wrap">
+            <div class="para-tabs" id="paraTabs">
+              <!-- generated by JS -->
+            </div>
+          </div>
+
+          <!-- Surah Grid -->
+          <div class="surah-grid" id="surahGrid"></div>
+
+          <!-- Surah Reader -->
+          <div class="surah-reader" id="surahReader">
+            <div class="reader-topbar">
+              <button class="btn btn-outline btn-sm" onclick="closeReader()">← واپس</button>
+              <div class="reader-surah-info" id="readerSurahInfo"></div>
+              <div class="zoom-controls">
+                <button class="btn btn-outline btn-sm zoom-btn" onclick="zoomOut()" title="Zoom Out">🔍−</button>
+                <span class="zoom-level" id="zoomLevel">100%</span>
+                <button class="btn btn-outline btn-sm zoom-btn" onclick="zoomIn()" title="Zoom In">🔍+</button>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="toggleReaderMode()">🔠 ترجمہ</button>
+            </div>
+            <div class="reader-bismillah" id="readerBismillah">
+              <div class="bismillah-large">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            </div>
+            <div class="ayat-container" id="ayatContainer"></div>
+          </div>
+        </div>
+
+        <!-- ===== نماز اوقات ===== -->
+        <div class="tool-panel" id="panel-prayer-times">
+          <div class="tool-header">
+            <div class="hero-ara" style="font-size:1.8rem;">اَلصَّلٰوةُ خَيْرٌ مِّنَ النَّوْمِ</div>
+            <div class="tool-title">🕌 نماز اوقات — پاکستان</div>
+            <div class="tool-desc">پاکستانی وقت (PKT) کے مطابق آج کی نمازوں کے اوقات — لاہور / کراچی / اسلام آباد</div>
+          </div>
+
+          <!-- City Selector -->
+          <div class="city-selector">
+            <button class="city-btn active" onclick="setCityPrayer('lahore',this)">🏙️ لاہور</button>
+            <button class="city-btn" onclick="setCityPrayer('karachi',this)">🌊 کراچی</button>
+            <button class="city-btn" onclick="setCityPrayer('islamabad',this)">🏛️ اسلام آباد</button>
+            <button class="city-btn" onclick="setCityPrayer('peshawar',this)">🏔️ پشاور</button>
+            <button class="city-btn" onclick="setCityPrayer('quetta',this)">⛰️ کوئٹہ</button>
+          </div>
+
+          <!-- Date & Clock -->
+          <div class="prayer-clock-card">
+            <div class="prayer-date" id="prayerDate">--</div>
+            <div class="prayer-time-big" id="prayerTimeBig">--:--:--</div>
+            <div class="next-prayer-info" id="nextPrayerInfo">اگلی نماز: --</div>
+          </div>
+
+          <!-- 5 Fard Prayers -->
+          <div class="section-title-ara">🕌 فرض نمازیں</div>
+          <div class="prayer-grid" id="prayerGrid">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- Sun Times -->
+          <div class="section-title-ara" style="margin-top:28px">☀️ طلوع و غروب آفتاب</div>
+          <div class="sun-times-grid" id="sunTimesGrid">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- Nafil Prayers -->
+          <div class="section-title-ara" style="margin-top:28px">🌟 نفل نمازیں</div>
+          <div class="nafil-grid" id="nafilGrid">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- Namaz Info -->
+          <div class="namaz-note">
+            <div class="note-icon">ℹ️</div>
+            <div>یہ اوقات تقریباً ہیں۔ اپنے مقامی مسجد کے اوقات ضرور دیکھیں۔ اوقات پاکستان سٹینڈرڈ ٹائم (UTC+5) میں ہیں۔
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== رمضان 2026 کیلنڈر ===== -->
+        <div class="tool-panel" id="panel-ramadan-2026">
+          <div class="tool-header">
+            <div class="hero-ara" style="font-size:1.8rem;">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ</div>
+            <div class="tool-title">🌙 رمضان المبارک 2026 — مکمل کیلنڈر</div>
+            <div class="tool-desc">پاکستان کے مطابق مکمل 30 رمضان کی سحری و افطاری کے اوقات</div>
+          </div>
+
+          <!-- City Selector for Ramadan -->
+          <div class="city-selector">
+            <button class="city-btn active" onclick="setRamCity('lahore',this)">🏙️ لاہور</button>
+            <button class="city-btn" onclick="setRamCity('karachi',this)">🌊 کراچی</button>
+            <button class="city-btn" onclick="setRamCity('islamabad',this)">🏛️ اسلام آباد</button>
+            <button class="city-btn" onclick="setRamCity('peshawar',this)">🏔️ پشاور</button>
+            <button class="city-btn" onclick="setRamCity('quetta',this)">⛰️ کوئٹہ</button>
+          </div>
+
+          <!-- Ramadan Info Banner -->
+          <div class="ramadan-banner">
+            <div class="ram-banner-crescent">🌙</div>
+            <div>
+              <div class="ram-banner-title">رمضان 2026 — 1447 ہجری</div>
+              <div class="ram-banner-sub">متوقع آغاز: 17 مارچ 2026 — اختتام: 14 اپریل 2026</div>
+            </div>
+            <div class="ram-banner-night">لیلۃ القدر<br><span>آخری 10 راتیں</span></div>
+          </div>
+
+          <!-- Sehri Iftar Tips -->
+          <div class="ram-tips">
+            <div class="ram-tip">
+              <span class="tip-icon">🌅</span>
+              <div><strong>سحری</strong><br><small>طلوع فجر سے پہلے</small></div>
+            </div>
+            <div class="ram-tip">
+              <span class="tip-icon">🌇</span>
+              <div><strong>افطاری</strong><br><small>غروب آفتاب پر</small></div>
+            </div>
+            <div class="ram-tip">
+              <span class="tip-icon">🌙</span>
+              <div><strong>تراویح</strong><br><small>عشاء کے بعد</small></div>
+            </div>
+            <div class="ram-tip">
+              <span class="tip-icon">⭐</span>
+              <div><strong>تہجد</strong><br><small>سحری سے پہلے</small></div>
+            </div>
+          </div>
+
+          <!-- Calendar Table -->
+          <div class="ram-table-wrap">
+            <table class="ram-table" id="ramadanTable">
+              <thead>
+                <tr>
+                  <th>رمضان</th>
+                  <th>تاریخ (2026)</th>
+                  <th>دن</th>
+                  <th>🌅 سحری</th>
+                  <th>🌇 افطاری</th>
+                  <th>روزہ</th>
+                </tr>
+              </thead>
+              <tbody id="ramadanTableBody">
+                <!-- populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Dua Sehri Iftar -->
+          <div class="ram-duas">
+            <div class="ram-dua-card">
+              <div class="ram-dua-title">🌅 سحری کی دعا</div>
+              <div class="ram-dua-arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</div>
+              <div class="ram-dua-urdu">میں نے ماہ رمضان کے کل کے روزے کی نیت کی</div>
+            </div>
+            <div class="ram-dua-card">
+              <div class="ram-dua-title">🌇 افطاری کی دعا</div>
+              <div class="ram-dua-arabic">اللَّهُمَّ اِنِّی لَکَ صُمْتُ وَبِکَ آمَنْتُ وَعَلَيْکَ تَوَکَّلْتُ وَعَلٰی
+                رِزْقِکَ اَفْطَرْتُ</div>
+              <div class="ram-dua-urdu">اے اللہ! میں نے تیرے لیے روزہ رکھا، تجھ پر ایمان لایا، تجھ پر توکل کیا اور تیرے
+                رزق سے افطار کیا</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== QURAN VIDEO GENERATOR ===== -->
+        <div class="tool-panel" id="panel-quran">
+          <div class="tool-header">
+            <div class="tool-title">🎬 Quran Video Generator</div>
+            <div class="tool-desc">Select a Surah and ayah range to generate a video overlay preview with Arabic
+              calligraphy, transliteration, and translation.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">⚙️ Video Settings</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Surah</label>
+                <select class="form-select" id="qSurah">
+                  <option value="1">Al-Fatiha (1)</option>
+                  <option value="2">Al-Baqarah (2)</option>
+                  <option value="112">Al-Ikhlas (112)</option>
+                  <option value="113">Al-Falaq (113)</option>
+                  <option value="114">An-Nas (114)</option>
+                  <option value="67">Al-Mulk (67)</option>
+                  <option value="36">Ya-Sin (36)</option>
+                  <option value="55">Ar-Rahman (55)</option>
+                  <option value="18">Al-Kahf (18)</option>
+                  <option value="2_255">Ayat-ul-Kursi (2:255)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Style</label>
+                <select class="form-select" id="qStyle">
+                  <option>Peaceful Nature</option>
+                  <option>Starry Night</option>
+                  <option>Masjid Architecture</option>
+                  <option>Desert Sunrise</option>
+                  <option>Minimalist Dark</option>
+                  <option>Golden Gradient</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Language</label>
+                <select class="form-select" id="qLang">
+                  <option>English</option>
+                  <option>Urdu</option>
+                  <option>Arabic</option>
+                  <option>French</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Font Style</label>
+                <select class="form-select" id="qFont">
+                  <option>Naskh Classic</option>
+                  <option>Naskh Bold</option>
+                  <option>Thuluth</option>
+                  <option>Kufi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reciter</label>
+                <select class="form-select" id="qReciter">
+                  <option>Mishary Al-Afasy</option>
+                  <option>Abdul Basit</option>
+                  <option>Maher Al-Muaiqly</option>
+                  <option>Saad Al-Ghamdi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Aspect Ratio</label>
+                <select class="form-select" id="qRatio">
+                  <option>16:9 (YouTube)</option>
+                  <option>9:16 (Reels/Stories)</option>
+                  <option>1:1 (Instagram)</option>
+                  <option>4:5 (Facebook)</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="generateQuranVideo()">✦ Generate Video Preview</button>
+              <button class="btn btn-outline btn-sm" onclick="resetOutput('qOutput')">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="output-section" id="qOutput">
+            <div class="card-title" style="margin-bottom:14px">🎬 Video Preview</div>
+            <div class="video-preview" id="qVideoPreview">
+              <div class="video-overlay-text" id="qArabic"></div>
+              <div class="video-translation" id="qTransliteration"
+                style="color:var(--teal-l);font-style:italic;font-size:.85rem"></div>
+              <div class="video-translation" id="qTranslation"></div>
+              <div class="video-meta" id="qMeta"></div>
+              <div class="play-icon">▶</div>
+            </div>
+            <div style="margin-top:16px" class="btn-group">
+              <button class="btn btn-teal btn-sm"
+                onclick="copyText(document.getElementById('qTranslation').innerText,'','')">📋 Copy Translation</button>
+              <button class="btn btn-outline btn-sm" onclick="generateQuranVideo()">🔄 Regenerate</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CAPTION + HASHTAG ===== -->
+        <div class="tool-panel" id="panel-caption">
+          <div class="tool-header">
+            <div class="tool-title">✍️ Caption + Hashtag Tool</div>
+            <div class="tool-desc">Generate engaging Islamic captions and trending hashtag sets tailored to your
+              platform and audience.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">📝 Caption Settings</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Topic / Theme</label>
+                <input class="form-input" id="capTopic" placeholder="e.g. Sabr, Gratitude, Ramadan, Jummah..."
+                  value="" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Platform</label>
+                <select class="form-select" id="capPlatform">
+                  <option>Instagram</option>
+                  <option>TikTok</option>
+                  <option>Facebook</option>
+                  <option>Twitter / X</option>
+                  <option>YouTube</option>
+                  <option>LinkedIn</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tone</label>
+                <select class="form-select" id="capTone">
+                  <option>Reflective &amp; Spiritual</option>
+                  <option>Motivational</option>
+                  <option>Educational</option>
+                  <option>Warm &amp; Friendly</option>
+                  <option>Formal &amp; Scholarly</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Language</label>
+                <select class="form-select" id="capLang">
+                  <option>English</option>
+                  <option>Urdu</option>
+                  <option>Arabic</option>
+                  <option>Indonesian</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Caption Length</label>
+                <select class="form-select" id="capLen">
+                  <option>Short (1-2 lines)</option>
+                  <option>Medium (3-5 lines)</option>
+                  <option>Long (paragraph)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hashtag Count</label>
+                <select class="form-select" id="capHashCount">
+                  <option>10 hashtags</option>
+                  <option>20 hashtags</option>
+                  <option>30 hashtags</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="generateCaption()">✦ Generate Captions &amp; Hashtags</button>
+            </div>
+          </div>
+
+          <div class="output-section" id="capOutput">
+            <div class="tab-bar">
+              <button class="tab-btn active" onclick="switchTab(this,'capTab','cap1')">Caption 1</button>
+              <button class="tab-btn" onclick="switchTab(this,'capTab','cap2')">Caption 2</button>
+              <button class="tab-btn" onclick="switchTab(this,'capTab','cap3')">Caption 3</button>
+              <button class="tab-btn" onclick="switchTab(this,'capTab','capHash')">Hashtags</button>
+            </div>
+            <div class="tab-content active" id="cap1">
+              <div class="output-block">
+                <div class="output-label">Caption Variant 1 <button class="copy-btn"
+                    onclick="copyBlockText(this)">Copy</button></div>
+                <div class="output-text" id="cap1Text"></div>
+              </div>
+            </div>
+            <div class="tab-content" id="cap2">
+              <div class="output-block">
+                <div class="output-label">Caption Variant 2 <button class="copy-btn"
+                    onclick="copyBlockText(this)">Copy</button></div>
+                <div class="output-text" id="cap2Text"></div>
+              </div>
+            </div>
+            <div class="tab-content" id="cap3">
+              <div class="output-block">
+                <div class="output-label">Caption Variant 3 <button class="copy-btn"
+                    onclick="copyBlockText(this)">Copy</button></div>
+                <div class="output-text" id="cap3Text"></div>
+              </div>
+            </div>
+            <div class="tab-content" id="capHash">
+              <div class="output-block">
+                <div class="output-label">Trending Hashtags <button class="copy-btn" onclick="copyAllHashtags()">Copy
+                    All</button></div>
+                <div class="hashtag-grid" id="hashtagGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DUA GENERATOR ===== -->
+        <div class="tool-panel" id="panel-dua">
+          <div class="tool-header">
+            <div class="tool-title">🤲 Dua Generator</div>
+            <div class="tool-desc">Find authentic duas for every occasion with Arabic text, transliteration,
+              translation, and source references.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌸 Dua Settings</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Occasion / Need</label>
+                <select class="form-select" id="duaOccasion">
+                  <option>Morning (Subah)</option>
+                  <option>Evening (Shaam)</option>
+                  <option>Before Sleep</option>
+                  <option>After Waking Up</option>
+                  <option>Before Eating</option>
+                  <option>After Eating</option>
+                  <option>Entering Masjid</option>
+                  <option>Leaving Masjid</option>
+                  <option>Travelling</option>
+                  <option>For Parents</option>
+                  <option>For Forgiveness (Istigfar)</option>
+                  <option>For Anxiety &amp; Stress</option>
+                  <option>For Success (Exams / Work)</option>
+                  <option>For Marriage</option>
+                  <option>For Health &amp; Shifa</option>
+                  <option>For Rain (Istisqa)</option>
+                  <option>Entering Home</option>
+                  <option>Leaving Home</option>
+                  <option>In Hardship</option>
+                  <option>Supplication for Ummah</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Source Preference</label>
+                <select class="form-select" id="duaSource">
+                  <option>Quran &amp; Sunnah</option>
+                  <option>Quran only</option>
+                  <option>Authentic Hadith (Bukhari/Muslim)</option>
+                  <option>All authenticated duas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Count</label>
+                <select class="form-select" id="duaCount">
+                  <option>1 Dua</option>
+                  <option>3 Duas</option>
+                  <option>5 Duas</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="generateDua()">✦ Generate Dua</button>
+            </div>
+          </div>
+
+          <div class="output-section" id="duaOutput">
+            <div id="duaCards"></div>
+          </div>
+        </div>
+
+        <!-- ===== ISLAMIC POSTER GENERATOR ===== -->
+        <div class="tool-panel" id="panel-poster">
+          <div class="tool-header">
+            <div class="tool-title">🖼️ Islamic Poster Generator</div>
+            <div class="tool-desc">Create beautiful shareable posters with Islamic art, calligraphy and your chosen
+              quote or verse. Click the canvas to download.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🎨 Poster Settings</div>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label">Quote / Verse</label>
+                <textarea class="form-textarea" id="posterQuote"
+                  placeholder="Enter an Islamic quote, ayah, or hadith..." style="min-height:70px"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Arabic Text (optional)</label>
+                <input class="form-input" id="posterArabic" placeholder="اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ"
+                  style="direction:rtl;text-align:right" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Theme</label>
+                <select class="form-select" id="posterTheme">
+                  <option value="night">Starry Night</option>
+                  <option value="gold">Gold &amp; Teal</option>
+                  <option value="forest">Green Paradise</option>
+                  <option value="sunset">Desert Sunset</option>
+                  <option value="ocean">Deep Ocean</option>
+                  <option value="rose">Rose Garden</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Size</label>
+                <select class="form-select" id="posterSize">
+                  <option value="sq">1:1 Square (Post)</option>
+                  <option value="port">4:5 Portrait</option>
+                  <option value="story">9:16 Story</option>
+                  <option value="land">16:9 Landscape</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Attribution</label>
+                <input class="form-input" id="posterAttr" placeholder="e.g. @YourHandle or Source" />
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="generatePoster()">✦ Generate Poster</button>
+            </div>
+          </div>
+
+          <div class="output-section" id="posterOutput">
+            <div class="poster-container">
+              <canvas id="posterCanvas" width="640" height="640" onclick="downloadPoster()"
+                title="Click to download"></canvas>
+              <div class="poster-controls">
+                <div class="card" style="margin-bottom:0">
+                  <div class="card-title">🖌️ Controls</div>
+                  <p style="font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:16px">Click the poster to
+                    <strong style="color:var(--gold)">download as PNG</strong>. Adjust settings and regenerate for a
+                    different look.
+                  </p>
+                  <div class="btn-group" style="flex-direction:column;align-items:stretch">
+                    <button class="btn btn-teal btn-sm" onclick="generatePoster()">🔄 Regenerate</button>
+                    <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="downloadPoster()">⬇️ Download
+                      PNG</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== RAMADAN CONTENT PACK ===== -->
+        <div class="tool-panel" id="panel-ramadan">
+          <div class="tool-header">
+            <div class="tool-title">📅 Ramadan Content Pack Generator</div>
+            <div class="tool-desc">Generate a complete Ramadan content calendar with daily Islamic posts, story ideas,
+              reel concepts, and duas.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">📅 Pack Settings</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Pack Type</label>
+                <select class="form-select" id="ramPack">
+                  <option value="week1">Week 1 — Mercy (Rahmah)</option>
+                  <option value="week2">Week 2 — Forgiveness (Maghfirah)</option>
+                  <option value="week3">Week 3 — Freedom from Fire (Itq)</option>
+                  <option value="full">Full 30 Days</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Platform Focus</label>
+                <select class="form-select" id="ramPlatform">
+                  <option>Instagram</option>
+                  <option>TikTok</option>
+                  <option>All Platforms</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Niche</label>
+                <select class="form-select" id="ramNiche">
+                  <option>General Islamic</option>
+                  <option>Parenting &amp; Family</option>
+                  <option>Youth</option>
+                  <option>Convert Muslims</option>
+                  <option>Islamic Business</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Language</label>
+                <select class="form-select" id="ramLang">
+                  <option>English</option>
+                  <option>Urdu</option>
+                  <option>Arabic</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="generateRamadan()">✦ Generate Content Pack</button>
+            </div>
+          </div>
+
+          <div class="output-section" id="ramOutput">
+            <div class="card-title" style="margin-bottom:12px">📋 Your Ramadan Content Calendar</div>
+            <div class="calendar-grid" id="ramCalendar"></div>
+          </div>
+        </div>
+
+      </div><!-- /content-area -->
+    </main>
+  </div>
+
+  <script src="quran.js"></script>
+  <script src="prayer.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
